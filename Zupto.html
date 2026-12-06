@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <link href="Styles/style.css" rel="stylesheet" />
+  <script src="Fn.js" defer></script>
+  <meta charset="UTF-8">
+  <meta name="description" content="Zupto: a satirical delivery app about how high AQI affects gig workers. Case study by Nikhil Shah.">
+  <link rel="icon" href="data:,">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zupto</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400..700;1,400..700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet"></noscript>
+</head>
+
+<body>
+  <section class="project-card-casestudy cs">
+    <div id="site-header"></div>
+    <div class="cs-meta">
+      <h3 class="cs-title">zupto</h3>
+      <div class="cs-meta-info">
+        <span class="cs-small">march 2026</span>
+        <span class="cs-small">collaborated with janvi &amp; yadhu</span>
+      </div>
+      <div class="cs-meta-tags">
+        <span class="cs-tag">data visualisation</span>
+        <span class="cs-tag">ui ux</span>
+        <span class="cs-tag">provocative</span>
+      </div>
+    </div>
+
+    <section class="cs-row" data-nav="The air">
+      <h4 class="cs-head">the air</h4>
+      <p>an average gig worker spends 8 to 12 hours a day outside — exposed, on a two-wheeler, breathing whatever the
+        city is breathing. and in delhi, what the city is breathing is the worst air in the world.</p>
+      <p>the government knows. the companies know. but they have no reason to move until the people who use these apps
+        start asking questions.</p>
+    </section>
+
+    <section class="cs-row" data-nav="Why users">
+      <h4 class="cs-head">why we went after the users</h4>
+      <div class="cs-cols">
+      <p>so we targeted users — not because they are the most guilty, but because they are the most powerful. these
+        companies exist to serve them. if users become aware and uncomfortable, the companies have no choice but to
+        respond.</p>
+      <p>we chose a dummy app as the medium because it's the easiest thing to onboard someone into. they think they know
+        what they're doing. that assumption is the bait. the guilt trip comes after.</p>
+      <p>it came out as two things: a map, and a provocation.</p>
+      </div>
+    </section>
+
+    <section class="cs-row" data-nav="The map">
+      <h4 class="cs-head">the map</h4>
+      <p>we pulled data from CPCB's AQI monitoring stations and mapped it against the locations of dark stores across
+        delhi — the warehouses gig workers spend most of their time around, picking up and dropping off orders.</p>
+      <p>the finding was uncomfortable: most dark stores sit in the most crowded parts of the city. crowded areas drive
+        more demand, more demand means more dark stores, more dark stores mean more congestion — and more pollution.</p>
+
+      <figure class="fig">
+        <iframe src="Images/zupto/delhi_aqi_map_2024.html" width="100%" height="500px" style="border:none;"></iframe>
+        <figcaption>delhi aqi, november. a heatmap over a live street map. zoom and drag around.</figcaption>
+      </figure>
+
+      <p>the map takes about 40 datasets, picks the highest aqi month (november) and shows it as one continuous colour
+        field.</p>
+      <p>first we divided zones with voronoi diagrams — every location went to its nearest monitoring station, so each
+        boundary sat exactly halfway between two stations. but air doesn't stop at a border. so as a last step we
+        switched to a heatmap, which is a better way to show anything in the air.</p>
+      <p class="cs-mark">november's peak: 300–380, very poor. the yearly average said 180.</p>
+      <p>that's the air a rider breathes for 8 to 12 hours, every winter, every day.</p>
+    </section>
+
+    <section class="cs-row" data-nav="The app">
+      <h4 class="cs-head">the app</h4>
+      <p>we replicated zepto's UI exactly — same layout, same visual language, same checkout flow.</p>
+
+      <figure class="fig">
+        <img src="Images/zupto/Shot(1).webp" class="ghar-hero" alt="the zupto home screen, copied from zepto" width="1600" height="1200" loading="lazy" decoding="async">
+        <figcaption>the home screen. looks exactly like the real thing.</figcaption>
+      </figure>
+
+      <p>but at every stage of the app, something is slightly different.</p>
+
+      <figure class="fig">
+        <img src="Images/zupto/Shot(3).webp" class="ghar-hero" alt="a zupto screen with small differences from zepto" width="1600" height="1200" loading="lazy" decoding="async">
+        <figcaption>same flow, one detail off. this is where it starts.</figcaption>
+      </figure>
+
+      <p>the address selection screen shows you the aqi of your delivery zone. most users don't know what kind of air
+        they're living inside — this puts it in front of them, unavoidably.</p>
+
+      <figure class="fig">
+        <img src="Images/zupto/Shot.webp" class="ghar-hero" alt="address selection screen showing aqi" width="1600" height="1200" loading="lazy" decoding="async">
+        <figcaption>address selection, with the aqi of your zone.</figcaption>
+      </figure>
+
+      <figure class="fig">
+        <img src="Images/zupto/Shot(2).webp" class="ghar-hero" alt="delivery time screen" width="1600" height="1200" loading="lazy" decoding="async">
+        <figcaption>delivery time, now in hours.</figcaption>
+      </figure>
+
+      <p>your delivery time is not 10 minutes. it's hours — because in a high aqi zone, your rider is taking a longer
+        route to avoid the most polluted corridors. you can bring that time down, but only if you purchase protective
+        equipment for the rider.</p>
+
+      <figure class="fig">
+        <img src="Images/zupto/Shot(4).webp" class="ghar-hero" alt="zupto loading screen" width="1600" height="1200" loading="lazy" decoding="async">
+        <figcaption>the loading screen.</figcaption>
+      </figure>
+
+      <p>tapping a coupon doesn't give you a discount. one shows how many hours a rider is exposed to toxic air in a
+        year. the other opens infographics on airborne diseases — scientifically documented, unglamorous, real. nobody
+        wants to read it. that's the point.</p>
+
+      <figure class="fig">
+        <img src="Images/zupto/Shot(5).webp" class="ghar-hero" alt="coupon showing a rider's yearly exposure hours" width="1600" height="1200" loading="lazy" decoding="async">
+        <figcaption>coupon one: hours of toxic air a rider breathes in a year.</figcaption>
+      </figure>
+
+      <figure class="fig">
+        <img src="Images/zupto/Shot(6).webp" class="ghar-hero" alt="coupon opening airborne disease infographics" width="1600" height="1200" loading="lazy" decoding="async">
+        <figcaption>coupon two: infographics on airborne diseases.</figcaption>
+      </figure>
+    </section>
+
+    <section class="cs-row" data-nav="The bill">
+      <h4 class="cs-head">the bill</h4>
+      <p>before you place your order, there's one more thing on the bill. a health tax — ₹29 on average. but it doesn't
+        sit as one number. it explodes into a long scroll — every disease a rider is likely developing from years of
+        breathing delhi's air, each one assigned a fraction of the rupee. PM2.5. benzene. carbon monoxide. the diseases
+        they cause. you have to scroll through all of it to place your order.</p>
+      <p class="cs-mark">health tax: ₹29 on average. you scroll the whole list to pay it.</p>
+      <p>it's not accurate. it was never meant to be. the point is the scroll — the weight of the list, the realisation
+        that ₹29 cannot actually cover any of this.</p>
+      <figure class="fig cs-margin-fig">
+        <img src="Images/zupto/Taxingthemhero.webp" width="400" height="3194" loading="lazy"
+          alt="the full health tax bill: a long list of diseases and pollutants, each charged a fraction of a rupee">
+        <figcaption>the whole bill, top to bottom.</figcaption>
+      </figure>
+    </section>
+
+      <!-- <section class="cs-row" data-nav="Credits">
+        <h4 class="cs-head">credits</h4>
+        <p>made with <b><i><a href="">Janvi</a></b></i> and <b><i><a href="">Yadhu</a></b></i></p>
+        <a href="index.html" class="project-button">Back to home > ></a>
+      </section> -->
+
+    <nav class="cs-seq" aria-label="Case studies">
+      <a href="Gharjohumpichechhodaaye.html" class="project-button cs-seq-prev"><span class="link-arrow" aria-hidden="true">&lt; &lt;</span> Previous: <i>Ghar jo hum piche chhod aaye</i></a>
+      <a href="index.html" class="project-button cs-seq-next">Back to all work <span class="link-arrow" aria-hidden="true">&gt; &gt;</span></a>
+    </nav>
+
+  </section>
+
+  <footer class="foot">
+    <span>Designed and Developed by Nikhil shah</span>
+    <span>theme is inspired by the game <a href="https://papersplea.se/" target="_blank" rel="noopener">Papers, Please</a></span>
+  </footer>
+</body>
+
+</html>

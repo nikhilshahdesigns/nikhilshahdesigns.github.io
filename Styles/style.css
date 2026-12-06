@@ -1,0 +1,1853 @@
+/* one typeface across the whole site: the typewriter face from the intro */
+:root { --font-type: "Courier New", Courier, monospace; }
+
+html { scroll-behavior: smooth; }
+/* width/height attributes reserve space; this keeps css widths + aspect-ratio in charge of the shape */
+img { height: auto; }
+
+.side-nav {
+    position: fixed;
+    top: 50%;
+    right: 24px;
+    transform: translateY(-50%);
+    z-index: 10;
+}
+
+.side-nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 12px;
+}
+
+.side-nav a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--ink-meta);
+    text-decoration: none;
+    font-size: 9px;
+}
+
+.side-nav-label {
+    opacity: 0;
+    transform: translateX(4px);
+    transition: opacity .25s, transform .25s;
+    white-space: nowrap;
+}
+
+.side-nav-tick {
+    display: block;
+    width: 12px;
+    height: 1px;
+    background: var(--ink-meta);
+    transition: width .25s, background .25s;
+}
+
+.side-nav a:hover .side-nav-label,
+.side-nav a:focus-visible .side-nav-label {
+    opacity: 1;
+    transform: none;
+}
+
+.side-nav a.is-active { color: #4A4238; }
+.side-nav a.is-active .side-nav-tick { width: 26px; background: #4A4238; }
+
+/* sub-items (like "ideation" under a project) get a shorter tick */
+.side-nav li.is-sub .side-nav-tick { width: 6px; }
+.side-nav li.is-sub a.is-active .side-nav-tick { width: 18px; }
+
+/* on wide screens the active label stays visible */
+@media (min-width: 1300px) {
+    .side-nav a.is-active .side-nav-label { opacity: 1; transform: none; }
+}
+
+/* too narrow, it would sit on top of the yellow page */
+@media (max-width: 900px) {
+    .side-nav { display: none; }
+}
+
+body {
+    margin: 0;
+    font-family: "Open Sans", sans-serif;
+    background: white;
+    color: #4A4238;
+}
+
+.navbar {
+    padding-top: 20px;
+}
+
+.live-clock {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 10px;
+    color: var(--ink-meta);
+    margin-top: 14px;
+}
+
+.clock-line {
+    flex: 1;
+    height: 1px;
+    background: fff8e6
+}
+
+.paper {
+    max-width: 550px;
+    background-color: #fff8e6;
+    margin: 0 auto;
+    margin-top: 50px;
+    padding: 0 45px;
+    box-sizing: border-box;
+    text-shadow: 1px 1px 1px #d7d8e4;
+    min-height: 600px;
+}
+
+.paper h4, .about-head {
+    padding-top: 25px;
+}
+
+header ul {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    font-size: 12px;
+}
+
+header ul li a {
+    text-decoration: none;
+    color: var(--ink-meta);
+    white-space: nowrap;
+}
+
+/* ---------- intro: passport photo + typed sheet ---------- */
+.intro {
+    padding-top: 60px;
+    padding-bottom: 60px;
+}
+
+/* passport photo pasted near the paper's left edge */
+.id-photo {
+    width: 132px;
+    margin: 0 0 0 -33px;           /* pulls it into the 45px side padding */
+    border: 6px solid #fff;
+    background: #fff;
+    box-shadow: 0 1px 2px rgba(45, 40, 34, .14), 0 3px 8px rgba(45, 40, 34, .08);
+}
+
+.id-photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* typewritten text, like a label typed straight onto the sheet */
+.typed {
+    margin: 28px 0 0 40px;
+    font-family: var(--font-type);
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--ink, #2d2822);
+}
+
+.typed-line {
+    margin: 0;
+}
+
+.typed-in {
+    padding-left: 3ch;
+}
+
+.typed-u {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.typed-rule {
+    white-space: nowrap;
+    overflow: hidden;
+    letter-spacing: 1px;
+}
+
+.typed-sign {
+    padding-left: 12ch;
+}
+
+.project-card {
+    max-width: 550px;
+    background-color: #fff8e6;
+    margin: 0 auto;
+    margin-top: 50px;
+    padding: 0 45px;
+    box-sizing: border-box;
+    text-shadow: 1px 1px 1px #d7d8e4;
+    min-height: 680px;
+}
+
+.project-description {
+    font-size: 12px;
+}
+
+.project-hero {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+}
+
+.project-title {
+    padding-top: 50px;
+    margin: 0;
+}
+
+.project-date {
+    font-size: 8px;
+    color: var(--ink-meta);
+}
+
+.project-header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+}
+
+.project-tags {
+    font-size: 9px;
+    font-style: italic;
+}
+
+.project-button {
+    display: inline-block;
+    margin-top: 20px;
+    color: #4A4238;
+    text-decoration: none;
+    font-size: 9px;
+    font-weight: 600;
+}
+
+.contact-button {
+    display: inline-block;
+    margin-top: 10px;
+    color: #4A4238;
+    text-decoration: dashed;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.contact-button:hover {
+    text-decoration: underline;
+}
+
+.project-button:hover {
+    text-decoration: underline;
+}
+
+.foot {
+    padding-top: 50px;
+    padding-bottom: 20px;
+    font-size: 10px;
+    display: grid;
+    place-items: center;
+    gap: 4px;
+    text-align: center;
+}
+
+.foot a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+/* ///Ministry of Misconduct/// */
+
+.project-card-casestudy {
+    max-width: 800px;
+    background-color: #fff8e6;
+    margin: 0 auto;
+    margin-top: 50px;
+    padding: 0 45px;
+    box-sizing: border-box;
+    text-shadow: 1px 1px 1px #d7d8e4;
+    padding-bottom: 50px;
+}
+
+/* text on the yellow sheets is typed; anything you can click (navbar, links, buttons) is not */
+.cs,
+.paper,
+.project-card { font-family: var(--font-type); }
+
+:is(.cs, .paper, .project-card) :is(.navbar, a, button) { font-family: "Open Sans", sans-serif; }
+
+.project-card-casestudy p {
+    padding: 5px;
+    font-size: 12px;
+}
+
+/* // Zupto // */
+
+.grid-container {
+    display: grid;
+    grid-template-columns: 40% 60%;
+    gap: 20px;
+    align-items: normal;
+}
+
+.Taxingthemhero {
+    padding-top: 30px;
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+}
+
+.textside {
+    padding-top: 50px;
+}
+
+/* Ghar jo hum piche chhod aaye */
+
+.slideshow {
+    display: flex;
+    overflow-x: auto;
+    gap: 10px;
+    scroll-snap-type: x mandatory;
+}
+
+.slideshow img {
+    width: 100%;
+    flex-shrink: 0;
+    aspect-ratio: 16/9;
+    object-fit: contain;
+    scroll-snap-align: start;
+}
+
+.arrows {
+    display: flex;
+    gap: 10px;
+    margin-top: 8px;
+    justify-content: flex-end;
+}
+
+.arrows button {
+    background: none;
+    border: 1px solid #4A4238;
+    color: #4A4238;
+    padding: 4px 12px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+iframe {
+    aspect-ratio: 16/9;
+    border: none;
+}
+
+.protitle {
+    padding-top: 5px;
+    display: grid;
+    grid-template-columns: 50% 50%;
+}
+
+.protitle h3 {
+    grid-column-start: 1;
+}
+
+.protitle p {
+    grid-column-start: 2;
+    text-align: right;
+}
+
+.split {
+    padding-top: 5px;
+    display: grid;
+    grid-template-columns: 33% 33% 33%;
+    grid-template-rows: auto;
+}
+
+.split h1 {
+    grid-column-start: 1;
+}
+
+.split h2 {
+    grid-column-start: 2;
+}
+
+.split h3 {
+    grid-column-start: 3;
+}
+
+.button {
+    grid-column-start: 1;
+}
+
+.ghar-hero {
+    width: 100%;
+    aspect-ratio: 3/2;
+    object-fit: cover;
+}
+
+.lattuchulha {
+    display: grid;
+    grid-template-columns: 50% 50%;
+    gap: 10px;
+}
+
+.chulha,
+.lattu,
+.blow {
+    width: 100%;
+    aspect-ratio: 3/2;
+    object-fit: cover;
+}
+
+.grid3 {
+    padding-top: 10px;
+    display: grid;
+    grid-template-columns: 33% 33% 33%;
+    gap: 10px;
+}
+
+.back-button {
+    display: inline-block;
+    margin-top: 20px;
+    color: #4A4238;
+    text-decoration: none;
+    font-size: 9px;
+    font-weight: 600;
+}
+
+.back-button:hover {
+    text-decoration: underline;
+}
+
+.signature {
+    padding-left: 280px;
+    padding-top: 80px;
+    opacity: 80%;
+    width: 60%;
+    height: auto;
+    display: block;
+}
+
+
+/* ═══════════════════════════════
+           RESPONSIVE — TABLET (≤ 768px)
+        ═══════════════════════════════ */
+@media (max-width: 768px) {
+
+    .paper,
+    .project-card,
+    .project-card-casestudy {
+        margin-top: 30px;
+        padding: 0 28px;
+    }
+
+    .grid3 {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .project-card-casestudy {
+        max-width: 100%;
+    }
+}
+
+
+/* ═══════════════════════════════
+           RESPONSIVE — MOBILE (≤ 480px)
+        ═══════════════════════════════ */
+@media (max-width: 480px) {
+
+    .paper,
+    .project-card,
+    .project-card-casestudy {
+        margin-top: 16px;
+        margin-left: 14px;
+        margin-right: 14px;
+        padding: 40px 20px 50px 20px;
+        min-height: unset;
+        box-sizing: border-box;
+    }
+
+    header ul {
+        gap: 16px;
+        font-size: 11px;
+        flex-wrap: wrap;
+    }
+
+    .intro {
+        padding-top: 20px;
+        padding-bottom: 0;
+    }
+
+    .id-photo {
+        width: 110px;
+        margin-left: -8px;
+    }
+
+    .typed {
+        margin-left: 0;
+        font-size: 10.5px;
+    }
+
+    .project-title {
+        font-size: 18px;
+    }
+
+    .lattuchulha {
+        grid-template-columns: 1fr;
+    }
+
+    .grid3 {
+        grid-template-columns: 1fr;
+    }
+
+    .protitle {
+        grid-template-columns: 1fr;
+    }
+
+    .protitle p {
+        text-align: left;
+        grid-column-start: 1;
+    }
+
+    iframe {
+        height: 220px;
+    }
+
+    .arrows {
+        justify-content: center;
+    }
+
+    .foot {
+        padding: 20px 18px;
+    }
+}
+
+/* //aechlabs// */
+
+/* ═══════════════════════════════════════════════
+   AECHLABS PAGE
+   Paste this whole block at the very bottom of Styles/style.css
+   (all classes start with "lab-" so nothing existing is touched)
+═══════════════════════════════════════════════ */
+
+/* wide version of .paper (550px -> 1100px) */
+.lab-paper {
+    max-width: 1100px;
+    background-color: #fff8e6;
+    margin: 0 auto;
+    margin-top: 50px;
+    padding: 0 45px 60px;
+    box-sizing: border-box;
+    text-shadow: 1px 1px 1px #d7d8e4;
+    min-height: 600px;
+}
+
+.lab-intro {
+    padding-top: 70px;
+    padding-bottom: 40px;
+}
+
+.lab-intro h4 {
+    font-size: 20px;
+    margin: 0 0 6px;
+}
+
+.lab-intro p {
+    font-size: 12px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+/* three columns, no borders */
+.lab-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 48px 36px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.lab-card {
+    cursor: pointer;
+    outline-offset: 6px;
+}
+
+.lab-card.is-open {
+    visibility: hidden;
+}
+
+/* the long text + link only appear in the zoomed view */
+.lab-card .lab-detail {
+    display: none;
+}
+
+/* picture frame: colour block with the image on top */
+.lab-thumb {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    background: var(--thumb-bg, #d98a2b);
+}
+
+.lab-thumb img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .5s cubic-bezier(.2, .8, .2, 1);
+}
+
+.lab-card:hover .lab-thumb img,
+.lab-card:focus-visible .lab-thumb img {
+    transform: scale(1.04);
+}
+
+.lab-meta {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 12px;
+    margin-top: 14px;
+}
+
+.lab-name {
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.lab-date {
+    font-size: 8px;
+    color: var(--ink-meta);
+    white-space: nowrap;
+}
+
+.lab-line {
+    font-size: 12px;
+    line-height: 1.6;
+    margin: 6px 0 0;
+}
+
+.lab-tags {
+    font-size: 9px;
+    font-style: italic;
+    margin: 8px 0 0;
+}
+
+/* ---------- zoom view ---------- */
+.lab-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(74, 66, 56, .55);
+    opacity: 0;
+    transition: opacity .35s ease;
+    z-index: 50;
+}
+
+.lab-backdrop.show {
+    opacity: 1;
+}
+
+.lab-panel {
+    position: fixed;
+    z-index: 51;
+    background: #fff8e6;
+    color: #4A4238;
+    text-shadow: 1px 1px 1px #d7d8e4;
+    overflow: hidden;
+    transition: top .45s cubic-bezier(.2, .8, .2, 1), left .45s cubic-bezier(.2, .8, .2, 1),
+        width .45s cubic-bezier(.2, .8, .2, 1), height .45s cubic-bezier(.2, .8, .2, 1);
+}
+
+.lab-panel-inner {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 36px;
+    height: 100%;
+    padding: 36px;
+    box-sizing: border-box;
+    opacity: 0;
+    transition: opacity .25s ease;
+}
+
+.lab-panel.is-full .lab-panel-inner {
+    opacity: 1;
+    transition-delay: .25s;
+}
+
+.lab-panel-img {
+    position: relative;
+    min-height: 0;
+    overflow: hidden;
+    background: var(--thumb-bg, #d98a2b);
+}
+
+.lab-panel-img img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.lab-panel-text {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow-y: auto;
+}
+
+.lab-panel-text h2 {
+    font-size: 24px;
+    margin: 30px 0 4px;
+}
+
+.lab-panel-text .lab-date {
+    margin-bottom: 18px;
+}
+
+.lab-panel-text p {
+    font-size: 12px;
+    line-height: 1.8;
+    margin: 0 0 12px;
+}
+
+.lab-panel-text .lab-tags {
+    margin: 0 0 20px;
+}
+
+.lab-link {
+    align-self: flex-start;
+    margin-top: auto;
+    color: #4A4238;
+    text-decoration: none;
+    font-size: 9px;
+    font-weight: 600;
+}
+
+.lab-link:hover,
+.lab-link:focus-visible {
+    text-decoration: underline;
+}
+
+.lab-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 2;
+    background: none;
+    border: 1px solid #4A4238;
+    color: #4A4238;
+    padding: 4px 12px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.lab-close:hover,
+.lab-close:focus-visible {
+    background: #4A4238;
+    color: #fff8e6;
+}
+
+body.lab-locked {
+    overflow: hidden;
+}
+
+/* Aechlabs responsive */
+@media (max-width: 900px) {
+    .lab-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .lab-paper {
+        margin: 16px 14px 0;
+        padding: 0 20px 40px;
+    }
+
+    .lab-intro {
+        padding-top: 40px;
+    }
+
+    .lab-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .lab-panel-inner {
+        grid-template-columns: 1fr;
+        grid-template-rows: 36% 1fr;
+        gap: 14px;
+        padding: 16px;
+    }
+
+    .lab-panel-text h2 {
+        margin-top: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .lab-panel,
+    .lab-backdrop,
+    .lab-panel-inner,
+    .lab-thumb img {
+        transition-duration: .01s !important;
+        transition-delay: 0s !important;
+    }
+}
+
+/* ═══════════════════════════════════════════════
+   DESIGN TOKENS + CASE STUDY LAYOUT (portfolio rework)
+   appended at the bottom, nothing above is changed.
+   case study pages opt in with: <section class="project-card-casestudy cs">
+═══════════════════════════════════════════════ */
+
+:root {
+    --paper: #fff8e6;
+    --ink: #2d2822;
+    --ink-soft: #4A4238;
+    --dark: #1E212B;
+    --muted: #6e6558;
+    --gutter: 140px;   /* left column: headings + captions */
+    --gap: 24px;
+}
+
+/* a row = one section. no lines: big empty space separates sections, heading in left column */
+.cs-row {
+    display: grid;
+    grid-template-columns: var(--gutter) 1fr;
+    column-gap: var(--gap);
+    padding: 0 0 120px;
+    scroll-margin-top: 60px;
+}
+
+.cs-row:last-child {
+    padding-bottom: 0;
+}
+
+.cs-row > * {
+    grid-column: 2;
+    min-width: 0;
+}
+
+.cs-row > .cs-head {
+    grid-column: 1;
+    grid-row: 1;
+    margin: 0;
+    padding: 5px 5px 0 0;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--ink);
+}
+
+.cs-row p {
+    line-height: 1.8;
+    margin: 0 0 6px;
+}
+
+/* image / gif / iframe + caption */
+.fig {
+    margin: 0 0 22px;
+}
+
+.fig img,
+.fig iframe,
+.fig video {
+    display: block;
+}
+
+.fig figcaption {
+    font-family: var(--font-type);
+    font-size: 9px;
+    font-style: italic;
+    line-height: 1.6;
+    color: var(--muted);
+    padding: 6px 5px 0;
+    text-shadow: none;
+}
+
+/* images, gifs, maps: one per row, caption small italic underneath */
+.cs-row > .fig {
+    margin: 14px 0 18px;
+}
+
+/* the one highlighted line per section: filled bar */
+.project-card-casestudy p.cs-mark {
+    background: var(--dark);
+    color: var(--paper);
+    text-shadow: none;
+    font-family: var(--font-type);
+    font-size: 11px;
+    line-height: 1.6;
+    padding: 8px 12px;
+    margin: 12px 0 14px;
+}
+
+@media (max-width: 600px) {
+    .cs-row {
+        grid-template-columns: 1fr;
+        padding-bottom: 72px;
+    }
+
+    .cs-row > *,
+    .cs-row > .cs-head {
+        grid-column: 1;
+    }
+
+    .cs-row > .cs-head {
+        grid-row: auto;
+        padding-bottom: 8px;
+    }
+}
+
+
+/* ═══════════════════════════════════════════════
+   SIDE NAV LABELS BESIDE HEADINGS + DOTTED LINE
+   labels scroll with the page, then stack at the top.
+   overrides the first .side-nav block at the top of this file
+═══════════════════════════════════════════════ */
+
+.side-nav {
+    position: static;   /* the old centered, fixed nav is gone */
+    transform: none;
+}
+
+.side-nav a.side-nav-link {
+    position: fixed;
+    top: 0;
+    left: 24px;
+    z-index: 10;
+    display: block;
+    margin-top: -6px;
+    line-height: 12px;
+    font-size: 10px;
+    color: var(--muted);
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.side-nav a.side-nav-link.is-sub {
+    padding-left: 10px;
+}
+
+.side-nav a.side-nav-link.is-active {
+    color: var(--ink);
+}
+
+.side-nav a.side-nav-link:hover,
+.side-nav a.side-nav-link:focus-visible {
+    text-decoration: underline;
+}
+
+/* dotted line from the heading out to its label */
+.nav-heading {
+    position: relative;
+}
+
+.nav-heading::before {
+    content: "";
+    position: absolute;
+    right: calc(100% + 10px);
+    top: calc(5px + .7em);
+    width: var(--reach, 0px);
+    border-top: 1px dotted var(--muted);
+}
+
+.project-title.nav-heading::before {
+    top: calc(50px + .68em);
+}
+
+.paper h4.nav-heading::before, .about-head.nav-heading::before {
+    top: calc(25px + .7em);
+}
+
+.nav-heading.is-active-head::before {
+    border-top-color: var(--ink);
+}
+
+/* once the label is stacked at the top, its line disappears */
+.nav-heading.is-pinned::before {
+    display: none;
+}
+
+/* not enough room beside the page */
+@media (max-width: 1100px) {
+    .side-nav,
+    .nav-heading::before {
+        display: none;
+    }
+}
+
+
+/* ═══════════════════════════════════════════════
+   CASE STUDY HEADER + MAGAZINE COLUMNS
+═══════════════════════════════════════════════ */
+
+:root {
+    --cs-pad: 45px;   /* matches the card's side padding */
+}
+
+@media (max-width: 768px) {
+    :root { --cs-pad: 28px; }
+}
+
+@media (max-width: 480px) {
+    :root { --cs-pad: 20px; }
+}
+
+#site-header {
+    padding-bottom: 26px;
+}
+
+/* title block: 1 title (big, bold) / 2 tags (medium, grey) / 3 date + credits (small, grey)
+   .cs-meta-tags sits on the same row as .cs-meta-info (date + credits), first lines baseline-aligned */
+.cs-meta {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    column-gap: 24px;
+    padding: 44px 5px 64px;
+}
+
+.cs-title {
+    grid-column: 1;
+    grid-row: 1;
+    margin: 0 0 22px;
+    font-size: 34px;
+    line-height: 1.1;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.cs-meta-info {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: baseline;
+    display: flex;
+    flex-direction: column;
+}
+
+.cs-meta-tags {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: baseline;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.cs-tag {
+    font-size: 11px;
+    line-height: 1.5;
+    color: var(--muted);
+    text-shadow: none;
+}
+
+.cs-small {
+    font-family: var(--font-type);
+    font-size: 11px;
+    /* font-style: italic; */
+    line-height: 1.7;
+    color: var(--muted);
+    text-shadow: none;
+}
+
+@media (max-width: 600px) {
+    .cs-meta {
+        grid-template-columns: 1fr;
+        row-gap: 16px;
+    }
+
+    .cs-title {
+        margin-bottom: 6px;
+    }
+
+    .cs-meta-info,
+    .cs-meta-tags {
+        grid-column: 1;
+        grid-row: auto;
+    }
+
+    .cs-meta-tags {
+        align-items: flex-start;
+    }
+}
+
+/* long text (more than 2 paragraphs) runs in two columns, magazine style */
+.cs-row > .cs-cols {
+    column-count: 2;
+    column-gap: 32px;
+}
+
+.cs-cols p {
+    orphans: 2;
+    widows: 2;
+}
+
+@media (max-width: 600px) {
+    .cs-row > .cs-cols {
+        column-count: 1;
+    }
+}
+
+
+/* homepage only: no dotted lines from the headings
+   (.project-title and .paper h4 headings only exist on index.html) */
+.project-title.nav-heading::before,
+.paper h4.nav-heading::before, .about-head.nav-heading::before {
+    display: none;
+}
+
+
+/* ═══════════════════════════════════════════════
+   AECHLABS (rework): plain project grid, image on top, title + year, tag under.
+   no colour blocks, no animation. the old .lab-* rules above are no longer used.
+═══════════════════════════════════════════════ */
+
+.lx-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 44px 32px;
+    padding: 0 5px 40px;
+}
+
+.lx-card {
+    display: block;
+    color: var(--ink);
+    text-decoration: none;
+}
+
+.lx-thumb {
+    aspect-ratio: 16 / 9;
+    background: rgba(45, 40, 34, .08);   /* neutral, only shows if the image is missing */
+    overflow: hidden;
+}
+
+.lx-thumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.lx-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.lx-name {
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.lx-year {
+    font-size: 9px;
+    color: var(--muted);
+    text-shadow: none;
+}
+
+.lx-tags {
+    display: block;
+    margin-top: 2px;
+    font-family: monospace;
+    font-size: 9px;
+    font-style: italic;
+    color: var(--muted);
+    text-shadow: none;
+}
+
+.lx-card:hover .lx-name,
+.lx-card:focus-visible .lx-name {
+    text-decoration: underline;
+}
+
+.lx-card:focus-visible {
+    outline: 1px dotted var(--ink);
+    outline-offset: 4px;
+}
+
+@media (max-width: 700px) {
+    .lx-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .lx-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* ═══════════════════════════════════════════════
+   AECHLABS: project window (native <dialog>)
+   image left, text right. no animation.
+═══════════════════════════════════════════════ */
+
+/* the description is only read by the window, not shown in the grid */
+.lx-card .lx-desc {
+    display: none;
+}
+
+.lx-dialog {
+    width: min(680px, 92vw);
+    padding: 0;
+    border: 1px solid var(--ink);
+    background: var(--paper);
+    color: var(--ink);
+}
+
+.lx-dialog[open] {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+.lx-dialog::backdrop {
+    background: rgba(45, 40, 34, .45);
+}
+
+.lx-dialog-img {
+    min-height: 260px;
+    background: rgba(45, 40, 34, .08);
+}
+
+.lx-dialog-img img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.lx-dialog-text {
+    display: flex;
+    flex-direction: column;
+    padding: 44px 24px 24px;
+}
+
+.lx-dialog-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.lx-dialog-text .lx-year,
+.lx-dialog-text .lx-tags {
+    margin-top: 4px;
+}
+
+.lx-dialog .lx-dialog-desc {
+    margin: 16px 0 16px;
+    padding: 0;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.lx-dialog .lx-link {
+    margin-top: auto;
+    align-self: flex-start;
+}
+
+.lx-close {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: none;
+    border: 1px solid var(--ink);
+    color: var(--ink);
+    padding: 2px 10px;
+    font-family: monospace;
+    font-size: 10px;
+    cursor: pointer;
+}
+
+.lx-close:hover,
+.lx-close:focus-visible {
+    background: var(--ink);
+    color: var(--paper);
+}
+
+@media (max-width: 600px) {
+    .lx-dialog[open] {
+        grid-template-columns: 1fr;
+    }
+
+    .lx-dialog-img {
+        min-height: 0;
+        aspect-ratio: 16 / 9;
+    }
+
+    .lx-dialog-text {
+        padding-top: 20px;
+    }
+}
+
+
+/* ═══════════════════════════════════════════════
+   AECHLABS: link button inside the project window
+   (matches the close button: thin border, monospace, inverts on hover)
+═══════════════════════════════════════════════ */
+
+.lx-dialog .lx-link {
+    display: inline-block;
+    align-self: flex-start;
+    margin-top: auto;
+    padding: 5px 12px;
+    border: 1px solid var(--ink);
+    background: none;
+    color: var(--ink);
+    font-family: monospace;
+    font-size: 10px;
+    font-weight: 400;
+    line-height: 1.4;
+    text-decoration: none;
+    text-shadow: none;
+}
+
+.lx-dialog .lx-link:hover,
+.lx-dialog .lx-link:focus-visible {
+    background: var(--ink);
+    color: var(--paper);
+    text-decoration: none;
+}
+
+
+/* AECHLABS: small slideshow controls in the window */
+.lx-dialog-img {
+    position: relative;
+}
+
+.lx-slides {
+    position: absolute;
+    left: 10px;
+    bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 2px 8px;
+    background: var(--paper);
+    border: 1px solid var(--ink);
+    font-family: monospace;
+    font-size: 10px;
+    color: var(--ink);
+}
+
+.lx-slides[hidden] {
+    display: none;
+}
+
+.lx-slides button {
+    background: none;
+    border: none;
+    padding: 0 2px;
+    font-family: monospace;
+    font-size: 12px;
+    color: var(--ink);
+    cursor: pointer;
+}
+
+.lx-slides button:hover,
+.lx-slides button:focus-visible {
+    text-decoration: underline;
+}
+
+
+/* AECHLABS: video in the window + controls moved to the top so they never cover the video controls */
+.lx-dialog-img video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: rgba(45, 40, 34, .08);
+}
+
+/* vimeo player in the window: 16:9, centred in the media box */
+.lx-dialog-img iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 260px;
+    border: 0;
+}
+
+.lx-dialog-img img[hidden],
+.lx-dialog-img video[hidden],
+.lx-dialog-img iframe[hidden] {
+    display: none;
+}
+
+.lx-slides {
+    top: 10px;
+    bottom: auto;
+}
+
+/* ═══════════════════════════════════════════════
+   AECHLABS: one fixed window size for every project
+   (bigger, image wider than text, whole image shown, long text scrolls)
+═══════════════════════════════════════════════ */
+
+.lx-dialog {
+    width: min(960px, 94vw);
+    height: min(560px, 86vh);
+}
+
+.lx-dialog[open] {
+    grid-template-columns: 3fr 2fr;
+    grid-template-rows: 100%;
+}
+
+.lx-dialog-img {
+    min-height: 0;
+    height: 100%;
+    overflow: hidden;
+}
+
+.lx-dialog-img img {
+    object-fit: contain;   /* every image fits the same box, nothing gets cropped */
+}
+
+.lx-dialog-text {
+    min-height: 0;
+    overflow-y: auto;
+}
+
+
+/* AECHLABS: slider arrows on the left and right edge of the image */
+.lx-dialog-img .lx-slides {
+    inset: 0;
+    padding: 0;
+    border: none;
+    background: none;
+    pointer-events: none;   /* clicks pass through to the video, only the arrows catch them */
+}
+
+.lx-slides .lx-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    background: var(--paper);
+    border: 1px solid var(--ink);
+    font-family: monospace;
+    font-size: 16px;
+    line-height: 1;
+    color: var(--ink);
+    pointer-events: auto;
+}
+
+.lx-slides .lx-prev {
+    left: 10px;
+}
+
+.lx-slides .lx-next {
+    right: 10px;
+}
+
+.lx-slides .lx-arrow:hover,
+.lx-slides .lx-arrow:focus-visible {
+    background: var(--ink);
+    color: var(--paper);
+    text-decoration: none;
+}
+
+.lx-slides .lx-count {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    padding: 1px 6px;
+    background: var(--paper);
+    font-family: monospace;
+    font-size: 10px;
+    color: var(--ink);
+}
+
+@media (max-width: 600px) {
+    .lx-dialog {
+        height: auto;
+        max-height: 90vh;
+        overflow-y: auto;
+    }
+
+    .lx-dialog[open] {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+    }
+
+    .lx-dialog-img {
+        height: auto;
+        aspect-ratio: 16 / 9;
+    }
+
+    .lx-dialog-text {
+        overflow: visible;
+    }
+}
+
+
+/* ═══════════════════════════════════════════════
+   AECHLABS: hide the link button when a project has no link
+   (display:inline-block above was overriding the hidden attribute)
+═══════════════════════════════════════════════ */
+
+.lx-dialog .lx-link[hidden] {
+    display: none;
+}
+
+
+/* ═══════════════════════════════════════════════
+   AECHLABS: close button always on top of the image,
+   and no empty gap under the image on phones
+═══════════════════════════════════════════════ */
+
+.lx-dialog .lx-close {
+    z-index: 2;
+    background: var(--paper);
+}
+
+.lx-dialog .lx-close:hover,
+.lx-dialog .lx-close:focus-visible {
+    background: var(--ink);
+    color: var(--paper);
+}
+
+@media (max-width: 600px) {
+    .lx-dialog[open] {
+        align-content: start;
+    }
+}
+
+/* ═══════════════════════════════════════════════
+   aechlabs: keep name and date on one line
+   (long names wrap, the date never breaks)
+   ═══════════════════════════════════════════════ */
+.lx-name {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.lx-year {
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+
+/* ═══════════════════════════════
+           PAPER TYPE SCALE
+   Courier New is wide (every glyph is 0.6em), so size steps cost a lot
+   of room. Keep the scale tight and let tone, not size, separate roles:
+     title 24 · heading 14–15 · body 13 · meta 11 (warm grey) · action 12
+   Body carries -0.02em tracking: Courier's spacing is built for a
+   typewriter carriage, and a hair tighter reads as one word, not letters.
+        ═══════════════════════════════ */
+:root {
+    --ink-meta: #6e6558;          /* warm filing grey, 5.4:1 on cream */
+    --type-body: 13px;
+    --type-meta: 11px;
+    --track-body: -0.02em;
+}
+
+/* titles */
+.project-title { font-size: 24px; line-height: 1.15; text-wrap: balance; }
+.paper h4, .about-head { font-size: 16px; margin-block: 1.33em; text-wrap: balance; }
+.cs-row > .cs-head { font-size: 14px; text-wrap: balance; }
+
+/* body: one size everywhere on paper */
+.typed { font-size: 12px; line-height: 1.6; }
+.project-description,
+.project-card-casestudy p,
+.lab-intro p, .lab-panel-text p, .cs-small.lx-intro,
+.lx-dialog .lx-dialog-desc {
+    font-size: var(--type-body);
+    line-height: 1.65;
+    letter-spacing: var(--track-body);
+    text-wrap: pretty;
+}
+
+/* meta: small, set apart by the warm grey rather than by size */
+.project-tags, .project-date,
+.cs-tag, .cs-small,
+.lab-date, .lx-year, .lab-tags, .lx-tags,
+.fig figcaption {
+    font-size: var(--type-meta);
+    color: var(--ink-meta);
+}
+.project-date, .cs-small, .lab-date, .lx-year { font-variant-numeric: tabular-nums; }
+.project-card-casestudy p.cs-mark { font-size: 12px; }
+
+/* actions + names */
+.project-button, .back-button, .lab-link { font-size: 12px; }
+.contact-button { font-size: 13px; }
+.lx-name { font-size: 12px; text-wrap: balance; }
+.cs-small.lx-intro { color: inherit; max-width: 62ch; }
+.side-nav a { font-size: 10px; }
+
+@media (max-width: 480px) {
+    .typed { font-size: 11px; }
+    .project-title { font-size: 20px; }
+}
+
+/* LINK HOVER — the ink stroke
+   One gesture for every text link: a 1px ink line draws in left→right and the text darkens to ink.
+   Page and contact links also carry a faint dotted rule at rest so they read as clickable before hover;
+   the navbar stays clean at rest (position already says "nav"). */
+:root { --ink-stroke-ease: cubic-bezier(.16, 1, .3, 1); }
+
+header ul li a,
+.project-button,
+.back-button,
+.contact-button,
+.lab-link {
+    text-decoration: none;
+    padding-bottom: 2px;
+    background-image: linear-gradient(currentColor, currentColor);
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 0% 1px;
+    transition: background-size .35s var(--ink-stroke-ease), color .2s ease-out;
+}
+
+/* resting affordance: a dotted rule in Filing Grey, under the drawn line */
+.project-button,
+.back-button,
+.contact-button,
+.lab-link {
+    background-image:
+        linear-gradient(currentColor, currentColor),
+        radial-gradient(circle, var(--ink-meta) .6px, transparent .7px);
+    background-position: 0 100%, 0 100%;
+    background-size: 0% 1px, 3px 1px;
+    background-repeat: no-repeat, repeat-x;
+}
+
+header ul li a:hover,
+header ul li a:focus-visible { color: #2d2822; background-size: 100% 1px; text-decoration: none; }
+
+.project-button:hover, .project-button:focus-visible,
+.back-button:hover, .back-button:focus-visible,
+.contact-button:hover, .contact-button:focus-visible,
+.lab-link:hover, .lab-link:focus-visible {
+    color: #2d2822;
+    background-size: 100% 1px, 3px 1px;
+    text-decoration: none;
+}
+
+.link-arrow {
+    display: inline-block;
+    transition: transform .35s var(--ink-stroke-ease);
+}
+.project-button:hover .link-arrow,
+.project-button:focus-visible .link-arrow { transform: translateX(3px); }
+
+:is(header ul li a, .project-button, .back-button, .contact-button, .lab-link):focus-visible {
+    outline: 1px dotted #2d2822;
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :is(header ul li a, .project-button, .back-button, .contact-button, .lab-link),
+    .link-arrow { transition: none; }
+}
+
+/* CASE STUDY SEQUENCE — previous on the left, next on the right, at the foot of every case study.
+   Order follows the home page: Ministry of Misconduct → Ghar jo hum piche chhod aaye → Zupto. */
+.cs-seq {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 24px;
+    flex-wrap: wrap;
+    padding: 0 0 60px;
+}
+.cs-seq .project-button { margin-top: 0; }
+.cs-seq-next { margin-left: auto; text-align: right; }
+.cs-seq-prev:hover .link-arrow,
+.cs-seq-prev:focus-visible .link-arrow { transform: translateX(-3px); }
+
+@media (max-width: 480px) {
+    .cs-seq { flex-direction: column; align-items: flex-start; gap: 14px; }
+    .cs-seq-next { margin-left: 0; text-align: left; }
+}
+
+/* MARGIN FIGURE — a long image pinned outside the sheet, on the desk to its right.
+   Its bottom lines up with the end of its section's text (Zupto: the health-tax bill beside "the bill").
+   On narrower screens there's no desk to spare, so it falls back into the text column. */
+.cs-margin-fig img { width: 100%; height: auto; }
+.cs-row > .cs-margin-fig { max-width: 240px; margin-top: 18px; }
+
+@media (min-width: 1200px) {
+    .cs-row:has(> .cs-margin-fig) { position: relative; }
+    .cs-row > .cs-margin-fig {
+        position: absolute;
+        left: calc(100% + var(--cs-pad) + 32px);
+        bottom: calc(120px + 6px);     /* section bottom padding + last paragraph's margin: image ends on the last line of text */
+        display: flex;
+        flex-direction: column-reverse;  /* caption sits above, so the image itself is what aligns */
+        width: min(240px, calc((100vw - 800px) / 2 - 64px));
+        max-width: none;
+        margin: 0;
+    }
+    .cs-margin-fig figcaption { padding: 0 0 6px; }
+}
+
+
+/* ═══════════════════════════════════════════════
+   ALL LOWERCASE — every heading, link, button and label on the site.
+   (titles in the html can keep their capitals; they just show small)
+═══════════════════════════════════════════════ */
+body { text-transform: lowercase; }
+
+
+/* ═══════════════════════════════════════════════
+   AECHLABS: shorter project window
+   desktop: just tall enough for a 16:9 image in the left column (3/5 of the width),
+   never shorter than 300px so the text side has room.
+   phone: as tall as its content. (height:auto on a <dialog> stretches it to the full
+   screen, because the browser pins it to all four edges; fit-content stops that.)
+═══════════════════════════════════════════════ */
+.lx-dialog {
+    height: min(max(300px, calc(min(960px, 94vw) * 0.3375)), 86vh);
+}
+
+.lx-dialog-text {
+    padding-top: 36px;
+}
+
+@media (max-width: 600px) {
+    .lx-dialog {
+        height: fit-content;
+    }
+
+    .lx-dialog-img iframe {
+        min-height: 0;   /* the vimeo player was taller than the 16:9 box and got cut off */
+    }
+
+    .lx-dialog-text {
+        padding: 18px 20px 20px;
+    }
+
+    .lx-dialog .lx-dialog-desc {
+        margin: 12px 0;
+    }
+
+    /* bigger tap targets for the arrows on phones */
+    .lx-slides .lx-arrow {
+        width: 40px;
+        height: 40px;
+    }
+}
+
+
+/* ═══════════════════════════════════════════════
+   AECHLABS: comic reader (full screen, inside the page)
+═══════════════════════════════════════════════ */
+.lx-reader {
+    width: 100vw;
+    max-width: 100vw;
+    height: 100dvh;
+    max-height: 100dvh;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: var(--paper);
+    color: var(--ink);
+}
+
+.lx-reader[open] {
+    display: flex;
+    flex-direction: column;
+}
+
+.lx-reader::backdrop {
+    background: rgba(45, 40, 34, .6);
+}
+
+.lx-reader-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--ink);
+}
+
+.lx-reader-back,
+.lx-reader-open {
+    padding: 6px 12px;
+    border: 1px solid var(--ink);
+    background: none;
+    color: var(--ink);
+    font-family: monospace;
+    font-size: 11px;
+    line-height: 1.4;
+    text-decoration: none;
+    text-transform: lowercase;
+    cursor: pointer;
+}
+
+.lx-reader-back:hover,
+.lx-reader-back:focus-visible,
+.lx-reader-open:hover,
+.lx-reader-open:focus-visible {
+    background: var(--ink);
+    color: var(--paper);
+}
+
+.lx-reader-frame {
+    flex: 1;
+    min-height: 0;
+}
+
+.lx-reader-frame iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+    border: 0;
+}
+
+@media (max-width: 480px) {
+    .lx-reader-open { display: none; }   /* one clear way out on small screens */
+}
+
+/* PAGE NUMBERS — home page sheets, 01 02 03...
+   counted automatically, at the bottom right of each sheet */
+body { counter-reset: sheet; }
+
+.paper,
+.project-card {
+    position: relative;
+    counter-increment: sheet;
+}
+
+.paper::after,
+.project-card::after {
+    content: counter(sheet, decimal-leading-zero);
+    content: counter(sheet, decimal-leading-zero) / "";   /* decorative: skipped by screen readers */
+    position: absolute;
+    right: 20px;
+    bottom: 16px;
+    font-family: var(--font-type);
+    font-size: 10px;
+    line-height: 1;
+    color: var(--ink-meta);
+    opacity: .5;
+    pointer-events: none;
+}
